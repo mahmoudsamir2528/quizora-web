@@ -341,10 +341,9 @@
     ],
     "correct_option_id": "c",
     "explanation": "24 ساعة × 60 دقيقة = 1440 دقيقة.",
-    "source": "computed",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-11-26",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "everyday"
     ]
@@ -24666,10 +24665,9 @@
     ],
     "correct_option_id": "d",
     "explanation": "1010 = 8 + 2 = 10.",
-    "source": "computed",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-11-26",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "basics"
     ]
@@ -27851,10 +27849,9 @@
     ],
     "correct_option_id": "d",
     "explanation": "الجيجابايت يساوي 1024 ميجابايت في النظام الثنائي الشائع.",
-    "source": "computed ; https://www.computerhope.com/jargon/g/gigabyte.htm",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-12-02",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "hardware"
     ]
@@ -84012,10 +84009,9 @@
     ],
     "correct_option_id": "a",
     "explanation": "1111 في النظام الثنائي تساوي 8+4+2+1، أي 15 في النظام العشري.",
-    "source": "computed",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-12-03",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "basics"
     ]
@@ -116667,10 +116663,9 @@
     ],
     "correct_option_id": "a",
     "explanation": "المسافة إلى نبتون تُقطع بالضوء في نحو أربع ساعات.",
-    "source": "computed: 30 AU (NASA neptune facts, https://science.nasa.gov/neptune/neptune-facts/) x 499 s/AU = ~4.2 h",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-12-03",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "planets"
     ]
@@ -123107,10 +123102,9 @@
     ],
     "correct_option_id": "c",
     "explanation": "عقرب الدقائق يكمل دورة كاملة كل ساعة، أي 60 دقيقة.",
-    "source": "computed",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-12-03",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "calendar"
     ]
@@ -146137,10 +146131,9 @@
     ],
     "correct_option_id": "c",
     "explanation": "364 ÷ 7 = 52، أي 52 أسبوعًا كاملة، وتبقى من السنة الميلادية يوم إضافي.",
-    "source": "computed",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-12-03",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "calendar"
     ]
@@ -147292,10 +147285,9 @@
     ],
     "correct_option_id": "b",
     "explanation": "قاعدة التقويم الميلادي تجعل كل 400 سنة تضم 97 سنة كبيسة، فيكون متوسط السنة 365.2425 يومًا.",
-    "source": "computed",
-    "verification_status": "verified",
+    "source": "computed (arithmetic); no external source checked",
+    "verification_status": "unverified",
     "created_at": "2026-12-03",
-    "last_reviewed_at": "2026-12-05",
     "tags": [
       "calendar"
     ]
