@@ -794,14 +794,14 @@
   {
     "id": "technology_0007",
     "language": "en",
-    "question": "How many bytes are in one kilobyte in the common binary convention?",
+    "question": "How many bytes are in one kibibyte (KiB)?",
     "options": {
       "a": "512",
       "b": "1000",
       "c": "1024",
       "d": "2048"
     },
-    "explanation": "A kilobyte equals 2 to the power of 10, that is 1,024 bytes, in common use."
+    "explanation": "One kibibyte (KiB) equals 1,024 bytes, or 2^10 bytes. A decimal kilobyte (kB) equals 1,000 bytes under SI."
   },
   {
     "id": "technology_0008",
@@ -6878,14 +6878,14 @@
   {
     "id": "technology_0046",
     "language": "en",
-    "question": "Which abbreviation stands for a storage unit equal to 1,024 megabytes?",
+    "question": "Which abbreviation stands for a storage unit equal to 1,024 mebibytes (MiB)?",
     "options": {
       "a": "KB",
       "b": "TB",
       "c": "MB",
-      "d": "GB"
+      "d": "GiB"
     },
-    "explanation": "A gigabyte equals 1,024 megabytes."
+    "explanation": "A gibibyte (GiB) equals 1,024 mebibytes (MiB); a decimal gigabyte (GB) equals 1,000 megabytes."
   },
   {
     "id": "technology_0047",
@@ -9542,14 +9542,14 @@
   {
     "id": "technology_0055",
     "language": "en",
-    "question": "How many megabytes are in one gigabyte in the binary system?",
+    "question": "How many mebibytes (MiB) are in one gibibyte (GiB)?",
     "options": {
       "a": "100",
       "b": "512",
       "c": "1000",
       "d": "1024"
     },
-    "explanation": "One gigabyte equals 1024 megabytes in the common binary system."
+    "explanation": "One gibibyte (GiB) equals 1,024 mebibytes (MiB), or 2^30 bytes. A decimal gigabyte (GB) equals 1,000 megabytes (MB) under SI."
   },
   {
     "id": "technology_0057",
@@ -12177,7 +12177,7 @@
       "c": "Kilobyte",
       "d": "Byte"
     },
-    "explanation": "A terabyte is larger than a gigabyte."
+    "explanation": "A terabyte is larger than a gigabyte: 1,024 GiB, or 1,000 GB."
   },
   {
     "id": "technology_0063",
@@ -36610,7 +36610,7 @@
       "c": "The byte",
       "d": "The gigabyte"
     },
-    "explanation": "A gigabyte is 1024 megabytes in binary terms."
+    "explanation": "One gibibyte (GiB) is 1,024 MiB; a decimal gigabyte (GB) is 1,000 MB."
   },
   {
     "id": "technology_0198",
@@ -43383,14 +43383,14 @@
   {
     "id": "general_0215",
     "language": "en",
-    "question": "Which digital storage unit equals 1024 megabytes?",
+    "question": "Which digital storage unit equals 1,024 mebibytes (MiB)?",
     "options": {
       "a": "Kilobyte",
-      "b": "Gigabyte",
+      "b": "Gibibyte (GiB)",
       "c": "Terabyte",
       "d": "Byte"
     },
-    "explanation": "One gigabyte is 1024 megabytes."
+    "explanation": "A gibibyte (GiB) equals 1,024 mebibytes (MiB); a decimal gigabyte (GB) equals 1,000 megabytes (MB)."
   },
   {
     "id": "general_0216",

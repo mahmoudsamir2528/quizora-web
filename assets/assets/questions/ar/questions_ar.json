@@ -2314,7 +2314,7 @@
     "subcategory_id": "hardware",
     "difficulty": "medium",
     "language": "ar",
-    "question": "كم بايت في الكيلوبايت الواحد وفق النظام الثنائي الشائع؟",
+    "question": "كم بايت في الكيبايت (KiB) الواحد؟",
     "options": [
       {
         "id": "a",
@@ -2334,8 +2334,8 @@
       }
     ],
     "correct_option_id": "c",
-    "explanation": "الكيلوبايت يساوي 2 أس 10 أي 1024 بايت في الاستخدام الشائع.",
-    "source": "https://ar.wikipedia.org/wiki/%D9%83%D9%8A%D9%84%D9%88%D8%A8%D8%A7%D9%8A%D8%AA",
+    "explanation": "الكيبايت (KiB) يساوي 1024 بايت، أي 2 أس 10 بايت. أما الكيلوبايت العشري (kB) فيساوي 1000 بايت وفق النظام الدولي للوحدات.",
+    "source": "https://physics.nist.gov/cuu/Units/binary.html",
     "verification_status": "verified",
     "created_at": "2026-11-26",
     "last_reviewed_at": "2026-12-03",
@@ -20059,7 +20059,7 @@
     "subcategory_id": "hardware",
     "difficulty": "medium",
     "language": "ar",
-    "question": "ما الاختصار الذي يعبر عن وحدة تخزين تساوي 1024 ميجابايت؟",
+    "question": "ما الاختصار الذي يعبر عن وحدة تخزين تساوي 1024 ميبايت (MiB)؟",
     "options": [
       {
         "id": "a",
@@ -20075,11 +20075,11 @@
       },
       {
         "id": "d",
-        "text": "GB"
+        "text": "GiB"
       }
     ],
     "correct_option_id": "d",
-    "explanation": "الجيجابايت يساوي 1024 ميجابايت.",
+    "explanation": "الجيبايت (GiB) يساوي 1024 ميبايت (MiB). أما الجيجابايت العشري (GB) فيساوي 1000 ميجابايت.",
     "source": "https://en.wikipedia.org/wiki/Gigabyte ; https://www.computerhope.com/jargon/g/gigabyte.htm",
     "verification_status": "verified",
     "created_at": "2026-11-26",
@@ -27828,7 +27828,7 @@
     "subcategory_id": "hardware",
     "difficulty": "easy",
     "language": "ar",
-    "question": "كم ميجابايت في الجيجابايت الواحد وفق النظام الثنائي؟",
+    "question": "كم ميبايت (MiB) في الجيبايت (GiB) الواحد؟",
     "options": [
       {
         "id": "a",
@@ -27848,9 +27848,9 @@
       }
     ],
     "correct_option_id": "d",
-    "explanation": "الجيجابايت يساوي 1024 ميجابايت في النظام الثنائي الشائع.",
-    "source": "computed (arithmetic); no external source checked",
-    "verification_status": "unverified",
+    "explanation": "الجيبايت (GiB) يساوي 1024 ميبايت (MiB)، أي 2 أس 30 بايت. أما الجيجابايت العشري (GB) فيساوي 1000 ميجابايت (MB) وفق النظام الدولي للوحدات.",
+    "source": "https://physics.nist.gov/cuu/Units/binary.html",
+    "verification_status": "verified",
     "created_at": "2026-12-02",
     "tags": [
       "hardware"
@@ -35512,7 +35512,7 @@
       }
     ],
     "correct_option_id": "b",
-    "explanation": "التيرابايت أكبر من الجيجابايت ويساوي 1024 جيجابايت في النظام الثنائي الشائع.",
+    "explanation": "التيرابايت أكبر من الجيجابايت ويساوي 1024 جيبايت (GiB)، أي ما يعادل 1000 جيجابايت عشري (GB).",
     "source": "https://www.computerhope.com/jargon/t/terabyte.htm ; computed",
     "verification_status": "verified",
     "created_at": "2026-12-02",
@@ -104342,7 +104342,7 @@
       }
     ],
     "correct_option_id": "d",
-    "explanation": "الجيجابايت يساوي 1024 ميجابايت في النظام الثنائي.",
+    "explanation": "الجيجابايت يساوي 1024 ميبايت (MiB)، أي 1 GiB، أما الجيجابايت العشري (GB) فيساوي 1000 ميجابايت (MB).",
     "source": "https://en.wikipedia.org/wiki/Gigabyte ; https://www.computerhope.com/jargon/g/gigabyte.htm",
     "verification_status": "verified",
     "created_at": "2026-12-03",
@@ -109592,7 +109592,7 @@
       }
     ],
     "correct_option_id": "c",
-    "explanation": "ثلاثة أنواع: الشيش والسيف والمبارزة بالسيف العربي الطويل.",
+    "explanation": "ثلاثة أنواع: الشيش والسيف والإيبيه.",
     "source": "https://www.olympics.com/en/sports/fencing/ ; https://static.fie.org/uploads/8/42817-Weapons_EN.pdf",
     "verification_status": "verified",
     "created_at": "2026-12-03",
@@ -123081,7 +123081,7 @@
     "subcategory_id": "calendar",
     "difficulty": "easy",
     "language": "ar",
-    "question": "كم دقيقة يحتاجها عقرب الساعة ليكمل دورة كاملة؟",
+    "question": "كم دقيقة يحتاجها عقرب الدقائق ليكمل دورة كاملة؟",
     "options": [
       {
         "id": "a",
@@ -124095,7 +124095,7 @@
     "subcategory_id": "tech",
     "difficulty": "medium",
     "language": "ar",
-    "question": "أي وحدة لسعة الذاكرة الرقمية تعادل 1024 ميغابايت؟",
+    "question": "أي وحدة لسعة الذاكرة الرقمية تعادل 1024 ميبايت (MiB)؟",
     "options": [
       {
         "id": "a",
@@ -124103,7 +124103,7 @@
       },
       {
         "id": "b",
-        "text": "الغيغابايت"
+        "text": "الجيجابايت (GiB)"
       },
       {
         "id": "c",
@@ -124115,7 +124115,7 @@
       }
     ],
     "correct_option_id": "b",
-    "explanation": "الغيغابايت يساوي 1024 ميغابايت.",
+    "explanation": "الجيجابايت الثنائي (GiB) يساوي 1024 ميبايت (MiB)، أما الجيجابايت العشري (GB) فيساوي 1000 ميجابايت (MB).",
     "source": "https://dictionary.cambridge.org/us/dictionary/english/gigabyte ; https://en.wikipedia.org/wiki/Gigabyte",
     "verification_status": "verified",
     "created_at": "2026-12-03",
