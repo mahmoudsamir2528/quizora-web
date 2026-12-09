@@ -153,6 +153,22 @@ jobs:
           patch('src/lib/features/shell/app_shell.dart',
                 '                      onTap: () {',
                 '                      onTap: () {\n                        playSfx(ref, Sfx.tab);')
+
+          # 5. files that now name an effect need the enum in scope
+          def ensure_import(path, imp):
+              s = io.open(path, encoding='utf-8').read()
+              if imp in s:
+                  return
+              lines = s.split('\n')
+              last = max(i for i, l in enumerate(lines) if l.startswith('import '))
+              lines.insert(last + 1, imp)
+              io.open(path, 'w', encoding='utf-8').write('\n'.join(lines))
+              print('import added to', path)
+
+          ensure_import('src/lib/features/splash/splash_screen.dart',
+                        "import '../../core/audio/sound_service.dart';")
+          ensure_import('src/lib/features/shell/app_shell.dart',
+                        "import '../../core/audio/sound_service.dart';")
           PY
 
       - uses: subosito/flutter-action@v2
