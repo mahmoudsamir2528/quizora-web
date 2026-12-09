@@ -5,6 +5,7 @@ and asserts its own result, so a silent miss fails the build instead of
 publishing a half-designed app.
 """
 import io
+import re
 import sys
 
 
@@ -58,6 +59,30 @@ def add_transitions():
     print('transitions: mashrabiya')
 
 
+
+def fix_greeting_name():
+    path = 'src/lib/features/home/home_screen.dart'
+    s = read(path)
+    if 'GreetingName(' not in s:
+        anchor = "import '../../core/widgets/mashrabiya_header.dart';"
+        if anchor not in s:
+            sys.exit('home_screen: header import not found')
+        s = s.replace(anchor, anchor)
+        old = re.compile(
+            r'Text\(\s*name,\s*maxLines: 1,\s*overflow: TextOverflow\.ellipsis,\s*'
+            r'style: theme\.textTheme\.headlineMedium,\s*\)',
+            re.S,
+        )
+        s, n = old.subn('GreetingName(name: name, style: theme.textTheme.headlineMedium)', s)
+        if n != 1:
+            sys.exit('home_screen: greeting name block matched %d times' % n)
+        write(path, s)
+    if 'GreetingName(' not in read(path):
+        sys.exit('home_screen: greeting name not applied')
+    print('greeting name: middle truncation')
+
+
 swap_header()
 add_transitions()
+fix_greeting_name()
 print('widgets applied')
