@@ -120,6 +120,45 @@ jobs:
                         "import '../../core/audio/sound_service.dart';")
           PY
 
+      - name: Apply mashrabiya header and page transitions
+        run: |
+          set -euo pipefail
+          cp design-src/mashrabiya_header.dart src/lib/core/widgets/mashrabiya_header.dart
+          cp design-src/mashrabiya_page.dart src/lib/core/widgets/mashrabiya_page.dart
+          python3 - <<'PY'
+          import io, re, sys
+
+          def read(p):
+              return io.open(p, encoding='utf-8').read()
+
+          def write(p, s):
+              io.open(p, 'w', encoding='utf-8').write(s)
+
+          home = 'src/lib/features/home/home_screen.dart'
+          s = read(home)
+          if 'mashrabiya_header.dart' not in s:
+              s = s.replace(
+                  "import '../../core/widgets/home_motif.dart';",
+                  "import '../../core/widgets/mashrabiya_header.dart';")
+              s = s.replace('const HomeMotif()', 'const MashrabiyaHeader()')
+              write(home, s)
+              print('home header swapped')
+          if 'HomeMotif' in read(home):
+              sys.exit('home still references HomeMotif')
+
+          router = 'src/core/router/app_router.dart'
+          s = read(router)
+          if 'mashrabiya_page.dart' not in s:
+              s = s.replace(
+                  "import 'package:go_router/go_router.dart';",
+                  "import 'package:go_router/go_router.dart';\n\nimport '../widgets/mashrabiya_page.dart';")
+              s = re.sub(r'builder: \(_, _\) => (const [A-Za-z]+\(\))',
+                         r'pageBuilder: (_, _) => mashrabiyaPage(\1)', s)
+              write(router, s)
+              print('router transitions swapped')
+          print('pageBuilder count', read(router).count('mashrabiyaPage('))
+          PY
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
