@@ -1,9 +1,9 @@
 name: Design preview (mashrabiya)
 
 # Builds the private Quizora Flutter app from its own repo, applies the
-# mashrabiya palette, and publishes the web build to /design/ on this repo's
-# Pages site. The live app at the site root is never touched: this only writes
-# inside design/.
+# mashrabiya palette and the sound pack, and publishes the web build to
+# /design/ on this repo's Pages site. The live app at the site root is never
+# touched: this only writes inside design/.
 on:
   workflow_dispatch:
   push:
@@ -41,28 +41,119 @@ jobs:
         run: |
           set -euo pipefail
           F=src/lib/core/theme/app_colors.dart
-          sed -i 's/0xFFF5EFE4/0xFFF2EBDB/g' $F   # background
-          sed -i 's/0xFFFFFCF6/0xFFFAF4E6/g' $F   # surface
-          sed -i 's/0xFFEFE6D6/0xFFE9DFC9/g' $F   # surfaceLight
-          sed -i 's/0xFF1C1813/0xFF10241C/g' $F   # textPrimary
-          sed -i 's/0xFF6F6454/0xFF41564A/g' $F   # textSecondary
-          sed -i 's/0xFFDCCFB8/0xFFDCD1BA/g' $F   # hairline
-          sed -i 's/0xFFC4B49A/0xFFC9B892/g' $F   # hairlineStrong
-          sed -i 's/0xFFA64B22/0xFFB08A3E/g' $F   # primary -> gold
-          sed -i 's/0xFF123F35/0xFF143A2C/g' $F   # secondary -> deep green
-          sed -i 's/0xFF2F6B4F/0xFF2E6A4E/g' $F   # success
-          sed -i 's/0xFFA63636/0xFFA8402F/g' $F   # error
-          sed -i 's/0xFFB98A2F/0xFFB08A3E/g' $F   # warning -> gold
-          sed -i 's/0xFFFBF7EF/0xFFFAF4E6/g' $F   # onAccent
-          sed -i 's/0xFF17140F/0xFF0F241C/g' $F   # darkBackground
-          sed -i 's/0xFF211C15/0xFF163328/g' $F   # darkSurface
-          sed -i 's/0xFF2C251B/0xFF1C3B2E/g' $F   # darkSurfaceAlt
-          sed -i 's/0xFFA79880/0xFF8FA096/g' $F   # darkTextSecondary
-          sed -i 's/0xFF3A3226/0xFF23443A/g' $F   # darkHairline
-          sed -i 's/0xFF4A4030/0xFF2E5347/g' $F   # darkHairlineStrong
-          sed -i 's/0xFFD9713F/0xFFDCC68F/g' $F   # darkPrimary -> gold
-          sed -i 's/0xFFF3EBDD/0xFFEFE6D3/g' $F   # darkTextPrimary / darkOnAccent
-          grep -n 'background = \|primary = ' $F
+          sed -i 's/0xFFF5EFE4/0xFFF2EBDB/g' $F
+          sed -i 's/0xFFFFFCF6/0xFFFAF4E6/g' $F
+          sed -i 's/0xFFEFE6D6/0xFFE9DFC9/g' $F
+          sed -i 's/0xFF1C1813/0xFF10241C/g' $F
+          sed -i 's/0xFF6F6454/0xFF41564A/g' $F
+          sed -i 's/0xFFDCCFB8/0xFFDCD1BA/g' $F
+          sed -i 's/0xFFC4B49A/0xFFC9B892/g' $F
+          sed -i 's/0xFFA64B22/0xFFB08A3E/g' $F
+          sed -i 's/0xFF123F35/0xFF143A2C/g' $F
+          sed -i 's/0xFF2F6B4F/0xFF2E6A4E/g' $F
+          sed -i 's/0xFFA63636/0xFFA8402F/g' $F
+          sed -i 's/0xFFB98A2F/0xFFB08A3E/g' $F
+          sed -i 's/0xFFFBF7EF/0xFFFAF4E6/g' $F
+          sed -i 's/0xFF17140F/0xFF0F241C/g' $F
+          sed -i 's/0xFF211C15/0xFF163328/g' $F
+          sed -i 's/0xFF2C251B/0xFF1C3B2E/g' $F
+          sed -i 's/0xFFA79880/0xFF8FA096/g' $F
+          sed -i 's/0xFF3A3226/0xFF23443A/g' $F
+          sed -i 's/0xFF4A4030/0xFF2E5347/g' $F
+          sed -i 's/0xFFD9713F/0xFFDCC68F/g' $F
+          sed -i 's/0xFFF3EBDD/0xFFEFE6D3/g' $F
+
+      - name: Generate sound pack
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import math, struct, wave, os
+          SR = 44100
+          def tone(freqs, dur, amp=0.22, decay=6.0, detune=0.0):
+              n = int(SR * dur)
+              out = []
+              for i in range(n):
+                  t = i / SR
+                  env = min(1.0, t / 0.006) * math.exp(-decay * t)
+                  s = 0.0
+                  for k, f in enumerate(freqs):
+                      s += math.sin(2 * math.pi * (f + detune * k) * t) / (k + 1)
+                  out.append(env * amp * s)
+              return out
+          def sweep(f0, f1, dur, amp=0.2):
+              n = int(SR * dur); out = []; ph = 0.0
+              for i in range(n):
+                  t = i / SR
+                  f = f0 + (f1 - f0) * (t / dur)
+                  ph += 2 * math.pi * f / SR
+                  out.append(min(1.0, t / 0.006) * math.exp(-5.0 * t) * amp * math.sin(ph))
+              return out
+          def arp(freqs, step, amp=0.22, tail=0.12):
+              out = []
+              for k, f in enumerate(freqs):
+                  seg = tone([f], step + tail, amp)
+                  out += seg
+              return out
+          S = {
+            'tap':        tone([660], 0.075, 0.20, 9.0),
+            'tick':       tone([880], 0.070, 0.13, 11.0),
+            'select':     sweep(520, 660, 0.140, 0.18),
+            'correct':    arp([523.25, 659.25, 783.99], 0.085),
+            'wrong':      tone([233.08, 196.00], 0.340, 0.20, 5.0),
+            'welcome':    tone([392.00, 493.88, 587.33], 1.700, 0.16, 1.9, 0.4),
+            'timeup':     arp([329.63, 261.63, 196.00], 0.110),
+            'score':      sweep(587, 784, 0.320, 0.18),
+            'medal':      arp([659.25, 783.99, 987.77], 0.100),
+            'transition': sweep(300, 450, 0.220, 0.16),
+            'tab':        tone([700], 0.120, 0.15, 8.0),
+            'streak':     arp([440.00, 554.37, 659.25], 0.090),
+            'coin':       arp([1046.50, 1318.51], 0.075, 0.16),
+            'reward':     arp([587.33, 739.99], 0.090),
+            'levelup':    arp([523.25, 659.25, 783.99, 1046.50], 0.100),
+            'finish':     arp([392.00, 523.25, 659.25, 783.99], 0.120),
+          }
+          os.makedirs('src/assets/sounds', exist_ok=True)
+          for name, samples in S.items():
+              path = 'src/assets/sounds/%s.wav' % name
+              with wave.open(path, 'w') as w:
+                  w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                  w.writeframes(b''.join(struct.pack('<h', int(max(-1, min(1, s)) * 32767)) for s in samples))
+              print('%s %.2fs' % (name, len(samples) / SR))
+          PY
+
+      - name: Wire sounds and mute in Dart
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import io, sys
+          def patch(path, old, new, count=1):
+              s = io.open(path, encoding='utf-8').read()
+              if old not in s:
+                  sys.exit('anchor missing in %s: %r' % (path, old[:60]))
+              s = s.replace(old, new, count)
+              io.open(path, 'w', encoding='utf-8').write(s)
+              print('patched', path)
+
+          # 1. every effect the app can play
+          patch('src/lib/core/audio/sound_service.dart',
+                'enum Sfx { tap, tick, correct, wrong, reward, levelup, finish }',
+                'enum Sfx {\n  tap,\n  tick,\n  correct,\n  wrong,\n  reward,\n  levelup,\n  finish,\n  welcome,\n  select,\n  timeup,\n  score,\n  medal,\n  transition,\n  tab,\n  streak,\n  coin,\n}')
+
+          # 2. welcome sound once, when the app opens
+          patch('src/lib/features/splash/splash_screen.dart',
+                '    super.initState();',
+                '    super.initState();\n    playSfx(ref, Sfx.welcome);')
+
+          # 3. time-up effect
+          patch('src/lib/features/quiz/presentation/quiz_screen.dart',
+                '  void _onTimeout() {',
+                '  void _onTimeout() {\n    playSfx(ref, Sfx.timeup);')
+
+          # 4. tab change effect
+          patch('src/lib/features/shell/app_shell.dart',
+                '                      onTap: () {',
+                '                      onTap: () {\n                        playSfx(ref, Sfx.tab);')
+          PY
 
       - uses: subosito/flutter-action@v2
         with:
@@ -97,7 +188,5 @@ jobs:
       - name: Publish to /design/
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: 'design: rebuild mashrabiya preview'
+          commit_message: 'design: rebuild mashrabiya preview (sounds)'
           file_pattern: 'design/**'
-
-# rebuild trigger 2026-12-09T20:17 (pick up Supabase secrets)
