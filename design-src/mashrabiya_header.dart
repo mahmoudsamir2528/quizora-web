@@ -110,3 +110,57 @@ class _MashrabiyaPainter extends CustomPainter {
   bool shouldRepaint(_MashrabiyaPainter old) =>
       old.line != line || old.mark != mark;
 }
+
+/// The player's name on the greeting.
+///
+/// When the name doesn't fit the width it has, it is cut in the middle with an
+/// ellipsis instead of running past the edge: the first and last letters stay
+/// readable, which is what a person needs to recognise their own name. A name
+/// that fits is drawn untouched.
+class GreetingName extends StatelessWidget {
+  const GreetingName({super.key, required this.name, required this.style});
+
+  final String name;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => Text(
+        _fitted(name, style, constraints.maxWidth),
+        maxLines: 1,
+        softWrap: false,
+        overflow: TextOverflow.clip,
+        style: style,
+      ),
+    );
+  }
+
+  static const String _mark = '\u2026';
+
+  static String _fitted(String value, TextStyle? style, double maxWidth) {
+    if (value.isEmpty) return value;
+    if (!maxWidth.isFinite || maxWidth <= 0) return value;
+
+    if (_width(value, style) <= maxWidth) return value;
+
+    // Shorten from the middle, one character at a time, until it fits.
+    for (var keep = value.length - 1; keep > 1; keep--) {
+      final head = (keep / 2).ceil();
+      final tail = keep - head;
+      final candidate =
+          value.substring(0, head) + _mark + value.substring(value.length - tail);
+      if (_width(candidate, style) <= maxWidth) return candidate;
+    }
+    return value.substring(0, 1) + _mark;
+  }
+
+  static double _width(String text, TextStyle? style) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.rtl,
+      maxLines: 1,
+    )..layout();
+    return painter.width;
+  }
+}
