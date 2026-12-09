@@ -99,3 +99,5 @@ jobs:
         with:
           commit_message: 'design: rebuild mashrabiya preview'
           file_pattern: 'design/**'
+
+# rebuild trigger 2026-12-09T20:17 (pick up Supabase secrets)
