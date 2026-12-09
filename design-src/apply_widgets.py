@@ -82,7 +82,21 @@ def fix_greeting_name():
     print('greeting name: middle truncation')
 
 
+
+def unify_name_limit():
+    """One name length everywhere: 20, the same as the profile field."""
+    path = 'src/lib/features/rooms/presentation/rooms_entry_screen.dart'
+    s = read(path)
+    if 'maxLength: 16,' in s:
+        s = s.replace('maxLength: 16,', 'maxLength: 20,', 1)
+        write(path, s)
+    if 'maxLength: 16,' in read(path):
+        sys.exit('rooms entry: name field still capped at 16')
+    print('name limit: 20 everywhere')
+
+
 swap_header()
 add_transitions()
 fix_greeting_name()
+unify_name_limit()
 print('widgets applied')
