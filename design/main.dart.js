@@ -114371,7 +114371,7 @@ return A.q($async$oR,r)},
 K(a){var s,r,q,p,o,n=this,m=null,l=n.gda().cw($.ju(),t.N)==="ar",k=A.m3(m,!0,A.P(l?"\u063a\u0631\u0641 \u0627\u0644\u0644\u0639\u0628":"Play rooms",m,m,m,m,m,m,m,m)),j=l?"\u0627\u0644\u0639\u0628 \u0645\u0639 \u0635\u062d\u0627\u0628\u0643 \u0641\u064a \u0646\u0641\u0633 \u0627\u0644\u0644\u062d\u0638\u0629":"Play with friends at the same time"
 j=A.P(j,m,m,m,m,m,A.w(a).ok.y,m,m)
 s=n.gM8()
-s=A.a1n(!1,s,A.FF(m,m,m,m,m,m,m,m,!0,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,l?"\u0627\u0633\u0645\u0643":"Your name",!0,!0,!1,m,m,m,m,m,m,m,m,m,m,m,m,m,m),m,m,16,m,m,B.aN,B.iz,B.K6)
+s=A.a1n(!1,s,A.FF(m,m,m,m,m,m,m,m,!0,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,l?"\u0627\u0633\u0645\u0643":"Your name",!0,!0,!1,m,m,m,m,m,m,m,m,m,m,m,m,m,m),m,m,20,m,m,B.aN,B.iz,B.K6)
 r=n.y
 if(r)q=l?"\u0628\u0646\u062a\u0635\u0644...":"Connecting..."
 else q=l?"\u0625\u0646\u0634\u0627\u0621 \u063a\u0631\u0641\u0629":"Create room"
