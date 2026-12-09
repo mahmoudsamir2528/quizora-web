@@ -24,9 +24,9 @@ def swap_header():
         if old_import not in s:
             sys.exit('home_screen: motif import not found')
         s = s.replace(old_import, "import '../../core/widgets/mashrabiya_header.dart';")
-        if 'const HomeMotif()' not in s:
+        if 'HomeMotif(' not in s:
             sys.exit('home_screen: HomeMotif widget not found')
-        s = s.replace('const HomeMotif()', 'const MashrabiyaHeader()')
+        s = s.replace('HomeMotif(', 'MashrabiyaHeader(')
         write(path, s)
     s = read(path)
     if 'HomeMotif' in s or 'MashrabiyaHeader()' not in s:
