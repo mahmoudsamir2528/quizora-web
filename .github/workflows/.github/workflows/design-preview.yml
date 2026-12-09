@@ -1,0 +1,101 @@
+name: Design preview (mashrabiya)
+
+# Builds the private Quizora Flutter app from its own repo, applies the
+# mashrabiya palette, and publishes the web build to /design/ on this repo's
+# Pages site. The live app at the site root is never touched: this only writes
+# inside design/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/design-preview.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: design-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout app source (private)
+        env:
+          KEY: ${{ secrets.QUIZORA_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.ssh" src
+          printf '%s\n' "$KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keyscan -H github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
+            git clone --depth 1 git@github.com:mahmoudsamir2528/quizora.git src
+
+      - name: Apply design palette (mashrabiya)
+        run: |
+          set -euo pipefail
+          F=src/lib/core/theme/app_colors.dart
+          sed -i 's/0xFFF5EFE4/0xFFF2EBDB/g' $F   # background
+          sed -i 's/0xFFFFFCF6/0xFFFAF4E6/g' $F   # surface
+          sed -i 's/0xFFEFE6D6/0xFFE9DFC9/g' $F   # surfaceLight
+          sed -i 's/0xFF1C1813/0xFF10241C/g' $F   # textPrimary
+          sed -i 's/0xFF6F6454/0xFF41564A/g' $F   # textSecondary
+          sed -i 's/0xFFDCCFB8/0xFFDCD1BA/g' $F   # hairline
+          sed -i 's/0xFFC4B49A/0xFFC9B892/g' $F   # hairlineStrong
+          sed -i 's/0xFFA64B22/0xFFB08A3E/g' $F   # primary -> gold
+          sed -i 's/0xFF123F35/0xFF143A2C/g' $F   # secondary -> deep green
+          sed -i 's/0xFF2F6B4F/0xFF2E6A4E/g' $F   # success
+          sed -i 's/0xFFA63636/0xFFA8402F/g' $F   # error
+          sed -i 's/0xFFB98A2F/0xFFB08A3E/g' $F   # warning -> gold
+          sed -i 's/0xFFFBF7EF/0xFFFAF4E6/g' $F   # onAccent
+          sed -i 's/0xFF17140F/0xFF0F241C/g' $F   # darkBackground
+          sed -i 's/0xFF211C15/0xFF163328/g' $F   # darkSurface
+          sed -i 's/0xFF2C251B/0xFF1C3B2E/g' $F   # darkSurfaceAlt
+          sed -i 's/0xFFA79880/0xFF8FA096/g' $F   # darkTextSecondary
+          sed -i 's/0xFF3A3226/0xFF23443A/g' $F   # darkHairline
+          sed -i 's/0xFF4A4030/0xFF2E5347/g' $F   # darkHairlineStrong
+          sed -i 's/0xFFD9713F/0xFFDCC68F/g' $F   # darkPrimary -> gold
+          sed -i 's/0xFFF3EBDD/0xFFEFE6D3/g' $F   # darkTextPrimary / darkOnAccent
+          grep -n 'background = \|primary = ' $F
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Build web
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          cd src
+          flutter pub get
+          DEFINES="--dart-define=VERIFIED_ROUNDS=true"
+          if [ -n "${SUPABASE_URL:-}" ] && [ -n "${SUPABASE_ANON_KEY:-}" ]; then
+            DEFINES="$DEFINES --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+            echo "backend: wired"
+          else
+            echo "backend: offline (secrets not set)"
+          fi
+          flutter build web --release --base-href=/quizora-web/design/ $DEFINES
+
+      - name: Stage output
+        run: |
+          set -euo pipefail
+          rm -rf design && mkdir -p design
+          cp -r src/build/web/. design/
+          touch design/.nojekyll
+
+      - name: Publish to /design/
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'design: rebuild mashrabiya preview'
+          file_pattern: 'design/**'
