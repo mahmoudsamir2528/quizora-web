@@ -1,0 +1,63 @@
+"""Puts the mashrabiya header and the page transitions into the real app.
+
+Run from the repo root by the design-preview workflow. Each edit is idempotent
+and asserts its own result, so a silent miss fails the build instead of
+publishing a half-designed app.
+"""
+import io
+import sys
+
+
+def read(path):
+    return io.open(path, encoding='utf-8').read()
+
+
+def write(path, text):
+    io.open(path, 'w', encoding='utf-8').write(text)
+
+
+def swap_header():
+    path = 'src/lib/features/home/home_screen.dart'
+    s = read(path)
+    if 'mashrabiya_header.dart' not in s:
+        old_import = "import '../../core/widgets/home_motif.dart';"
+        if old_import not in s:
+            sys.exit('home_screen: motif import not found')
+        s = s.replace(old_import, "import '../../core/widgets/mashrabiya_header.dart';")
+        if 'const HomeMotif()' not in s:
+            sys.exit('home_screen: HomeMotif widget not found')
+        s = s.replace('const HomeMotif()', 'const MashrabiyaHeader()')
+        write(path, s)
+    s = read(path)
+    if 'HomeMotif' in s or 'MashrabiyaHeader()' not in s:
+        sys.exit('home_screen: swap incomplete')
+    print('home header: mashrabiya')
+
+
+def add_transitions():
+    path = 'src/lib/core/theme/app_theme.dart'
+    s = read(path)
+    if 'mashrabiya_page.dart' not in s:
+        anchor = "import 'app_dimens.dart';"
+        if anchor not in s:
+            sys.exit('app_theme: import anchor not found')
+        s = s.replace(anchor, anchor + "\nimport '../widgets/mashrabiya_page.dart';")
+        anchor2 = '      dividerColor: hairline,\n    );'
+        if anchor2 not in s:
+            sys.exit('app_theme: ThemeData tail not found')
+        s = s.replace(
+            anchor2,
+            '      dividerColor: hairline,\n'
+            '      pageTransitionsTheme:\n'
+            '          const PageTransitionsTheme(builders: mashrabiyaPageTransitions),\n'
+            '    );',
+        )
+        write(path, s)
+    if 'mashrabiyaPageTransitions' not in read(path):
+        sys.exit('app_theme: transitions not applied')
+    print('transitions: mashrabiya')
+
+
+swap_header()
+add_transitions()
+print('widgets applied')
