@@ -3,7 +3,7 @@ name: Design preview (mashrabiya)
 # Builds the private Quizora Flutter app from its own repo, applies the
 # mashrabiya palette and the sound pack, and publishes the web build to
 # /design/ on this repo's Pages site.
-# Round 3: greeting name fit (build 5). The live app at the site root is never
+# Round 4: one name limit, 20 (build 6). The live app at the site root is never
 # touched: this only writes inside design/.
 on:
   workflow_dispatch:
