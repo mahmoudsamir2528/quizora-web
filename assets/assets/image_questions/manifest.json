@@ -1,0 +1,37 @@
+[
+  {
+    "id": "img_demo_0001",
+    "category_id": "movies-eg",
+    "subcategory_id": "image",
+    "difficulty": "easy",
+    "language": "ar",
+    "question": "من أى فيلم اللقطة دى؟",
+    "image": "assets/image_questions/img_demo_0001.png",
+    "options": [
+      {
+        "id": "a",
+        "text": "الفيل الأزرق"
+      },
+      {
+        "id": "b",
+        "text": "الجزيرة"
+      },
+      {
+        "id": "c",
+        "text": "تيتو"
+      },
+      {
+        "id": "d",
+        "text": "كيرة والجن"
+      }
+    ],
+    "correct_option_id": "a",
+    "explanation": "لقطة نموذجية للبنية بس، الصورة الحقيقية لسه مش متوفرة.",
+    "source": "placeholder - not for publishing",
+    "verification_status": "unverified",
+    "tags": [
+      "image-pack",
+      "placeholder"
+    ]
+  }
+]
