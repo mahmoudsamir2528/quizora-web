@@ -1,0 +1,81 @@
+name: Fix preview (session guard)
+
+# Builds the CURRENT app from the private source repo, applies only the
+# session fix (design-src/session_fix.py), and publishes the web build to
+# /fix-preview/ on this repo's Pages site. No palette change, no sound pack,
+# no mashrabiya header: this is the app as it ships today plus one auth fix.
+# The live app at the site root is never touched: this only writes inside
+# fix-preview/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-preview.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout app source (private)
+        env:
+          KEY: ${{ secrets.QUIZORA_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.ssh" src
+          printf '%s\n' "$KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keyscan -H github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
+            git clone --depth 1 git@github.com:mahmoudsamir2528/quizora.git src
+
+      - name: Apply the session fix only
+        run: |
+          set -euo pipefail
+          python3 session_fix.py
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Build web
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          cd src
+          flutter pub get
+          DEFINES="--dart-define=VERIFIED_ROUNDS=true"
+          if [ -n "${SUPABASE_URL:-}" ] && [ -n "${SUPABASE_ANON_KEY:-}" ]; then
+            DEFINES="$DEFINES --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+            echo "backend: wired"
+          else
+            echo "backend: offline (secrets not set)"
+          fi
+          flutter build web --release --base-href=/quizora-web/fix-preview/ $DEFINES
+
+      - name: Stage output
+        run: |
+          set -euo pipefail
+          rm -rf fix-preview && mkdir -p fix-preview
+          cp -r src/build/web/. fix-preview/
+          touch fix-preview/.nojekyll
+
+      - name: Publish to /fix-preview/
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'fix-preview: rebuild current app with the session fix'
+          file_pattern: 'fix-preview/**'
